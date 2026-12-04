@@ -16,10 +16,10 @@ rules:
 
 ## Properties
 
-| Property  | Required | Description                                            |
-| --------- | -------- | ------------------------------------------------------ |
-| `version` | No       | Configuration version. Defaults to `1` with a warning. |
-| `rules`   | Yes      | List of rule definitions.                              |
+| Property  | Required | Description                                                                             |
+| --------- | -------- | --------------------------------------------------------------------------------------- |
+| `version` | No       | Configuration version. Defaults to `1` with a warning. Only `1` is currently supported. |
+| `rules`   | Yes      | List of rule definitions.                                                               |
 
 ### Rule properties
 
@@ -60,7 +60,9 @@ Placeholders use `{{ name }}` syntax and must be quoted in YAML.
 - Standalone placeholders preserve the value type; embedded placeholders produce strings.
 - Unknown variables and malformed expressions cause errors.
 
-Selected values must be strings, numbers or booleans.
+A selected value can be a scalar, an object or an array, but each placeholder must resolve to a string, number or boolean (use dot notation to reach an object property, e.g. `{{ source.name }}`).
+
+They are only interpolated in rules that define a `source`. Without one, `{{ name }}` is kept as literal text.
 
 ### Instances
 
@@ -68,4 +70,4 @@ Each instance receives an identifier such as `package-files#0`, `package-files#1
 
 An empty selection fails the rule without interrupting the audit.
 
-See [JSON sources](./sources/json.md) and [dynamic rule output](./usage.md#output) for details.
+See [JSON sources](./sources/json.md) and [dynamic rule output](./usage.md##audit-output) for details.

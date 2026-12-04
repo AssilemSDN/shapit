@@ -67,6 +67,13 @@ npm install -D @bloup/shapit
 npx shapit audit
 ```
 
+Or globally:
+
+```bash
+npm install -g @bloup/shapit
+shapit audit
+```
+
 ## Features
 
 - **Declarative configuration** - Define project standards in YAML.
@@ -131,7 +138,7 @@ npx shapit audit --config config/shapit.yml
 npx shapit --debug audit
 ```
 
-Without a local installation, use `npx @bloup/shapit` instead.
+Without an installation, use `npx @bloup/shapit` instead.
 
 | Exit code | Meaning                          |
 | --------- | -------------------------------- |

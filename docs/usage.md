@@ -7,6 +7,8 @@ Learn how to initialize shapit configuration, run audits, and integrate Shapit i
 - [Sources](./sources/json.md) — Data sources for dynamic rules
 - [Programmatic API](./api.md)
 
+> The examples use `npx shapit`, which requires a local install (`npm install -D @bloup/shapit`) or a global install (`npm install -g @bloup/shapit`). Without an install, use `npx @bloup/shapit` instead.
+
 ## Initialize a shapit starter configuration
 
 ```bash
@@ -32,7 +34,7 @@ Shapit never overwrites an existing configuration file. The target directory mus
 
 The generated configuration can be customized before running an audit.
 
-### Output
+### Init output
 
 Shapit reports whether the configuration was created or the operation was cancelled.
 
@@ -46,7 +48,7 @@ Shapit reports whether the configuration was created or the operation was cancel
 i Initialization cancelled.
 ```
 
-### Exit codes
+### Init exit codes
 
 | Code | Meaning                            |
 | ---- | ---------------------------------- |
@@ -77,7 +79,7 @@ npx shapit audit ../my-project --config .config/shapit.yml
 
 The configuration file may be located outside the audited project. Rule paths always resolve relative to the project root.
 
-### Output
+### Audit output
 
 Each rule reports its result. [Dynamic rules](./configuration.md#dynamic-rules) display their generated instances as a group.
 
@@ -91,17 +93,27 @@ Each rule reports its result. [Dynamic rules](./configuration.md#dynamic-rules) 
 
 The summary counts instances rather than rule definitions.
 
-### Exit codes
+When a rule fails, the last line reports the failure instead.
 
-| Code | Meaning                          |
-| ---- | -------------------------------- |
-| `0`  | All rules passed                 |
-| `1`  | One or more rules failed         |
-| `2`  | Configuration or execution error |
+```text
+√ source-directory: Matching directory found: "src"
+× readme: None of the expected paths found: README.md, README.txt
+√ no-env: Expected paths are absent: .env
+i Audit summary: 2 passed, 1 failed (3 total).
+× project audit failed.
+```
+
+### Audit exit codes
+
+| Code | Meaning                                                                                                                                                                       |
+| ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0`  | The audit completed and all rules passed.                                                                                                                                     |
+| `1`  | The audit completed, but one or more rules failed.                                                                                                                            |
+| `2`  | The audit could not run to completion: invalid configuration, source loading or JSONPath errors, interpolation errors, invalid rule parameters, or paths outside the project. |
 
 Rule failures indicate non-compliance, not application errors.
 
-Source resolution and interpolation errors return `2`, including when a source produces no contexts.
+A source that resolves to no values is not an execution error: Shapit reports a failed result (`valid: false`, message `Source resolved to no values`) and exits with `1`.
 
 ### CI integration
 
@@ -118,10 +130,10 @@ A non-zero exit code causes the CI step to fail.
 
 ### Command options
 
-| Option                 | `init` | `audit` | Description                                                        |
-| ---------------------- | :----: | :-----: | ------------------------------------------------------------------ |
-| `project-dir`          |   ✓    |    ✓    | Target project directory. Defaults to the current directory.       |
-| `-c, --config <value>` |   ✓    |    ✓    | Configuration filename for `init`, configuration path for `audit`. |
+| Option                | `init` | `audit` | Description                                                        |
+| --------------------- | :----: | :-----: | ------------------------------------------------------------------ |
+| `project-dir`         |   ✓    |    ✓    | Target project directory. Defaults to the current directory.       |
+| `-c, --config <file>` |   ✓    |    ✓    | Configuration filename for `init`, configuration path for `audit`. |
 
 For `init`, the configuration filename defaults to `shapit.yml` and must not contain directory separators.
 
