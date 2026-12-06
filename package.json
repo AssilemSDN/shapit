@@ -40,7 +40,8 @@
     "lint:fix": "oxlint . --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "audit": "yarn npm audit --recursive --severity high",
+    "audit": "yarn npm audit --recursive --environment production --severity high",
+    "audit:all": "yarn npm audit --recursive --severity high",
     "check": "yarn typecheck && yarn lint && yarn format:check && yarn audit",
     "test:unit": "vitest run tests/unit",
     "test:unit:coverage": "vitest run tests/unit --coverage.enabled --coverage.reportsDirectory=coverage/unit",
@@ -66,11 +67,11 @@
     "oxlint": "1.94.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
+    "vite": "8.4.1",
     "vitest": "5.1.1"
   },
   "engines": {
     "node": ">=22.12.0"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
