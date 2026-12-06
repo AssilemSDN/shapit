@@ -87,4 +87,4 @@ Paths are resolved relative to the audited project root, regardless of the confi
 | ------- | ----------------------------------- |
 | Pass    | `Matching file found: "LICENSE"`    |
 | Pass    | `Expected paths are absent: ".env"` |
-| Fail    | `Unexpected path found: ".env"`     |
+| Fail    | `Unexpected path found: ".env`"     |

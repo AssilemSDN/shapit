@@ -67,6 +67,13 @@ npm install -D @bloup/shapit
 npx shapit audit
 ```
 
+Or globally:
+
+```bash
+npm install -g @bloup/shapit
+shapit audit
+```
+
 ## Features
 
 - **Declarative configuration** - Define project standards in YAML.
@@ -131,7 +138,7 @@ npx shapit audit --config config/shapit.yml
 npx shapit --debug audit
 ```
 
-Without a local installation, use `npx @bloup/shapit` instead.
+Without an installation, use `npx @bloup/shapit` instead.
 
 | Exit code | Meaning                          |
 | --------- | -------------------------------- |
@@ -139,9 +146,9 @@ Without a local installation, use `npx @bloup/shapit` instead.
 | `1`       | Audit completed with violations  |
 | `2`       | Configuration or execution error |
 
-For detailed usage, see the [CLI documentation](https://github.com/AssilemSDN/shapit/blob/main/docs/usage.md).
+For detailed usage, see the [CLI documentation](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md).
 
 ## Documentation
 
-- [Usage & CLI](https://github.com/AssilemSDN/shapit/blob/main/docs/usage.md)
-- [Configuration](https://github.com/AssilemSDN/shapit/blob/main/docs/configuration.md)
+- [Usage & CLI](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md)
+- [Configuration](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/configuration.md)
