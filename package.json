@@ -40,7 +40,8 @@
     "lint:fix": "oxlint . --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "audit": "yarn npm audit --recursive --severity high",
+    "audit": "yarn npm audit --recursive --environment production --severity high",
+    "audit:all": "yarn npm audit --recursive --severity high",
     "check": "yarn typecheck && yarn lint && yarn format:check && yarn audit",
     "test:unit": "vitest run tests/unit",
     "test:unit:coverage": "vitest run tests/unit --coverage.enabled --coverage.reportsDirectory=coverage/unit",
@@ -51,7 +52,7 @@
   },
   "dependencies": {
     "@inquirer/prompts": "8.8.1",
-    "brace-expansion": "5.0.13",
+    "brace-expansion": "5.1.2",
     "chalk": "6.0.1",
     "commander": "15.1.0",
     "jsonpathly": "4.0.0",
@@ -60,17 +61,17 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "26.6.6",
-    "@vitest/coverage-v8": "5.1.1",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
+    "@types/node": "26.6.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
     "tsx": "4.23.15",
     "typescript": "7.0.2",
-    "vite": "8.3.8",
-    "vitest": "5.1.1"
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22.12.0"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.19.0"
 }
