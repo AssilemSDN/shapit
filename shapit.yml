@@ -16,7 +16,7 @@ rules:
   - id: documentation
     type: structure
     parameters:
-      path: docs/usage.md
+      path: docs/guides/usage.md
       kind: file
 
   - id: source

@@ -70,4 +70,4 @@ Each instance receives an identifier such as `package-files#0`, `package-files#1
 
 An empty selection fails the rule without interrupting the audit.
 
-See [JSON sources](./sources/json.md) and [dynamic rule output](./usage.md##audit-output) for details.
+See [JSON sources](./sources/json.md) and [dynamic rule output](./usage.md#audit-output) for details.

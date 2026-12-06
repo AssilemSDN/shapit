@@ -146,9 +146,9 @@ Without an installation, use `npx @bloup/shapit` instead.
 | `1`       | Audit completed with violations  |
 | `2`       | Configuration or execution error |
 
-For detailed usage, see the [CLI documentation](https://github.com/AssilemSDN/shapit/blob/main/docs/usage.md).
+For detailed usage, see the [CLI documentation](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md).
 
 ## Documentation
 
-- [Usage & CLI](https://github.com/AssilemSDN/shapit/blob/main/docs/usage.md)
-- [Configuration](https://github.com/AssilemSDN/shapit/blob/main/docs/configuration.md)
+- [Usage & CLI](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md)
+- [Configuration](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/configuration.md)

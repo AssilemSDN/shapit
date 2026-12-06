@@ -89,6 +89,7 @@ Each rule reports its result. [Dynamic rules](./configuration.md#dynamic-rules) 
   ✔ #0: Matching path found: "dist"
   ✔ #1: Matching path found: "bin"
 ℹ Audit summary: 3 passed, 0 failed (3 total).
+✔ project audit completed successfully.
 ```
 
 The summary counts instances rather than rule definitions.
@@ -96,10 +97,10 @@ The summary counts instances rather than rule definitions.
 When a rule fails, the last line reports the failure instead.
 
 ```text
-√ source-directory: Matching directory found: "src"
+✔ source-directory: Matching directory found: "src"
 × readme: None of the expected paths found: README.md, README.txt
-√ no-env: Expected paths are absent: .env
-i Audit summary: 2 passed, 1 failed (3 total).
+✔ no-env: Expected paths are absent: .env
+ℹ Audit summary: 2 passed, 1 failed (3 total).
 × project audit failed.
 ```
 
@@ -139,7 +140,7 @@ For `init`, the configuration filename defaults to `shapit.yml` and must not con
 
 For `audit`, the configuration path defaults to `shapit.yml` and is resolved relative to the project root.
 
-### Global options
+### Global op tions
 
 | Option          | Description                    |
 | --------------- | ------------------------------ |
