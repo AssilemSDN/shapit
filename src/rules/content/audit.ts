@@ -43,7 +43,10 @@ export const auditContent = ({
     }
   }
 
-  return violations.length === 0
-    ? { valid: true, message: `${successes.join('; ')} in "${path}"` }
-    : { valid: false, message: `${violations.join('; ')} in "${path}"` }
+  const messages = [...successes, ...violations]
+
+  return {
+    valid: violations.length === 0,
+    message: `${messages.join('; ')} in "${path}"`,
+  }
 }

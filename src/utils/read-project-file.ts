@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 
 import { AppError } from '../errors/app-error.js'
 import { ErrorCodes } from '../errors/error-codes.js'
@@ -11,6 +11,13 @@ export const readProjectFile = async (
 ): Promise<string | undefined> => {
   try {
     const absolutePath = await resolveRealPathInside(cwd, filePath)
+
+    // Check if the resolved path is a file
+    const fileStats = await stat(absolutePath)
+    if (!fileStats.isFile()) {
+      return undefined
+    }
+
     return await readFile(absolutePath, 'utf8')
   } catch (error) {
     if (
