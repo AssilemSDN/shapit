@@ -79,3 +79,33 @@ rules:
     parameters:
       path: '{{ declarations }}'
       kind: file
+
+  - id: readme-package-name
+    type: content
+    description: README must mention the published package name
+    source:
+      type: json
+      file: package.json
+      select: '$.name'
+      as: name
+    parameters:
+      path: README.md
+      contains: '{{ name }}'
+
+  - id: license-matches-package
+    type: content
+    description: LICENSE must match the license declared in package.json
+    source:
+      type: json
+      file: package.json
+      select: '$.license'
+      as: license
+    parameters:
+      path: LICENSE
+      contains: '{{ license }}'
+
+  - id: typescript-strict
+    type: content
+    parameters:
+      path: tsconfig.json
+      contains: '"strict": true'
