@@ -29,17 +29,17 @@ export const auditContent = ({
 
   if (contains !== undefined) {
     if (text.includes(normalize(contains))) {
-      successes.push(`Expected content found: "${contains}"`)
+      successes.push(`Expected content found: ${JSON.stringify(contains)}`)
     } else {
-      violations.push(`Expected content not found: "${contains}"`)
+      violations.push(`Expected content not found: ${JSON.stringify(contains)}`)
     }
   }
 
   if (not_contains !== undefined) {
     if (!text.includes(normalize(not_contains))) {
-      successes.push(`Forbidden content not found: "${not_contains}"`)
+      successes.push(`Forbidden content not found: ${JSON.stringify(not_contains)}`)
     } else {
-      violations.push(`Forbidden content found: "${not_contains}"`)
+      violations.push(`Forbidden content found: ${JSON.stringify(not_contains)}`)
     }
   }
 
