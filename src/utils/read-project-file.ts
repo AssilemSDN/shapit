@@ -34,6 +34,13 @@ export const readProjectFile = async (
     ) {
       return undefined
     }
+    if (isNodeError(error) && error.code === 'ELOOP') {
+      throw new AppError(`Symbolic link cycle: "${filePath}"`, {
+        code: ErrorCodes.RULE_EXECUTION_ERROR,
+        details: { path: filePath },
+        cause: error,
+      })
+    }
     if (isPermissionError(error)) {
       throw new AppError(`Permission denied: "${filePath}"`, {
         code: ErrorCodes.PERMISSION_DENIED,
