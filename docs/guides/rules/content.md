@@ -14,6 +14,8 @@ At least one of `contains` or `not_contains` must be provided. Unknown parameter
 
 Matching is case-sensitive and uses substring comparison. Regular expressions, wildcards and whole-word matching are not supported. Line endings (`CRLF` and `CR`) are normalized to `LF` before comparison.
 
+Numbers and booleans are converted to text before matching. YAML parses `1.0` as `1`, so quote values where the exact spelling matters, such as versions: `contains: '1.0'`.
+
 ## Examples
 
 ```yaml
