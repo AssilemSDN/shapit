@@ -13,8 +13,7 @@ import type { Enricher } from './types.js'
 import { AppError } from '../errors/app-error.js'
 import { ErrorCodes } from '../errors/error-codes.js'
 import { isInside, resolvePathInside } from '../utils/resolve-project-path.js'
-import { isNodeError, isPermissionError } from '../errors/node-error.js'
-import { isMissingPathError } from '../errors/node-error.js'
+import { isNodeError, isMissingPathError, isPermissionError } from '../errors/node-error.js'
 
 /**
  * Determines the type of a file system entry based on its stats.

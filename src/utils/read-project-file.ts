@@ -5,6 +5,14 @@ import { ErrorCodes } from '../errors/error-codes.js'
 import { resolveRealPathInside } from './resolve-project-path.js'
 import { isNodeError, isPermissionError } from '../errors/node-error.js'
 
+/**
+ * Reads the content of a file located at the specified path relative to the current working directory.
+ * If the file does not exist or is not a regular file, it returns undefined.
+ * If there is a permission error while accessing the file, it throws an AppError with a specific error code.
+ * @param cwd The current working directory.
+ * @param filePath The path to the file to be read.
+ * @returns A promise resolving to the file content or undefined.
+ */
 export const readProjectFile = async (
   cwd: string,
   filePath: string,
