@@ -11,6 +11,8 @@ Learn how to initialize shapit configuration, run audits, and integrate Shapit i
 
 ## Initialize a shapit starter configuration
 
+![Shapit init demo](https://raw.githubusercontent.com/AssilemSDN/shapit/refs/heads/main/docs/images/demo-init.gif)
+
 ```bash
 shapit init [project-dir] [options]
 ```
@@ -56,6 +58,8 @@ i Initialization cancelled.
 | `2`  | Initialization error               |
 
 ## Run an audit
+
+![Shapit audit demo](https://raw.githubusercontent.com/AssilemSDN/shapit/refs/heads/main/docs/images/demo-audit.gif)
 
 ```bash
 shapit audit [project-dir] [options]
