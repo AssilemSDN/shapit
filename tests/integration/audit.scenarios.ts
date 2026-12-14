@@ -229,4 +229,102 @@ export const auditScenarios = [
       resultIds: ['json-files-a#0', 'json-files-a#1', 'json-files-b#0', 'json-files-b#1'],
     },
   },
+  {
+    name: 'passes when required content exists',
+    contents: {
+      'README.md': '# My project\nVersion 1.0',
+    },
+    config: `
+      version: 1
+      rules:
+        - id: readme-content
+          type: content
+          parameters:
+            path: README.md
+            contains: "Version 1.0"
+    `,
+    expected: {
+      exitCode: 0,
+      passed: 1,
+      failed: 0,
+    },
+  },
+  {
+    name: 'fails when required content is missing',
+    contents: {
+      'README.md': '# My project',
+    },
+    config: `
+      version: 1
+      rules:
+        - id: readme-content
+          type: content
+          parameters:
+            path: README.md
+            contains: "Version 1.0"
+    `,
+    expected: {
+      exitCode: 1,
+      passed: 0,
+      failed: 1,
+    },
+  },
+  {
+    name: 'fails when forbidden content exists',
+    contents: {
+      'README.md': '# My project\nTODO: improve documentation',
+    },
+    config: `
+      version: 1
+      rules:
+        - id: readme-content
+          type: content
+          parameters:
+            path: README.md
+            not_contains: TODO
+    `,
+    expected: {
+      exitCode: 1,
+      passed: 0,
+      failed: 1,
+    },
+  },
+  {
+    name: 'passes when both content conditions are satisfied',
+    contents: {
+      'README.md': '# My project\nVersion 1.0',
+    },
+    config: `
+      version: 1
+      rules:
+        - id: readme-content
+          type: content
+          parameters:
+            path: README.md
+            contains: "Version 1.0"
+            not_contains: TODO
+    `,
+    expected: {
+      exitCode: 0,
+      passed: 1,
+      failed: 0,
+    },
+  },
+  {
+    name: 'fails when content file does not exist',
+    config: `
+      version: 1
+      rules:
+        - id: readme-content
+          type: content
+          parameters:
+            path: missing.md
+            contains: Hello
+    `,
+    expected: {
+      exitCode: 1,
+      passed: 0,
+      failed: 1,
+    },
+  },
 ] satisfies AuditScenario[]

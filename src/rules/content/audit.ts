@@ -22,7 +22,7 @@ export const auditContent = ({
     }
   }
 
-  const normalize = (value: string) => value.replace(/\r\n/g, '\n')
+  const normalize = (value: string): string => value.replace(/\r\n?/g, '\n')
   const text = normalize(content)
   const successes: string[] = []
   const violations: string[] = []
