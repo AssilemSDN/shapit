@@ -31,9 +31,21 @@ Define your project conventions in YAML, run an audit, and get clear feedback on
 
 ![Shapit audit demo](https://raw.githubusercontent.com/AssilemSDN/shapit/refs/heads/main/docs/images/demo-audit.gif)
 
+## Features
+
+- **Declarative configuration** : Define project standards using simple YAML configuration files.
+- **Structure validation** : Check required and forbidden files, directories, and path alternatives.
+- **Content validation** : Check whether files contain required or forbidden text.
+- **Dynamic rules** : Generate multiple rule instances from external data sources.
+- **Configuration initialization** : Generate a starter configuration with `shapit init`.
+- **CLI & API** : Run audits from the terminal or programmatically.
+- **CI-ready** : Use predictable exit codes to integrate audits into automated workflows.
+
 ## Quick start
 
-Initialize Shapit in your project:
+### 1. Initialize Shapit
+
+Initialize Shapit by running the following command in your project :
 
 ```bash
 npx @bloup/shapit init
@@ -41,7 +53,9 @@ npx @bloup/shapit init
 
 This creates a `shapit.yml` configuration file with a minimal template.
 
-You can then customize your project rules:
+### 2. Define your rules
+
+You can customize your project rules. For example, you can check both your project structure and file contents:
 
 ```yaml
 version: 1
@@ -52,7 +66,22 @@ rules:
     parameters:
       path: README.{md,txt}
       kind: file
+
+  - id: readme-content
+    type: content
+    parameters:
+      path: README.md
+      contains: 'Installation'
+      not_contains: 'TODO'
 ```
+
+In this example, Shapit checks that:
+
+- `README.md` exists and is a file.
+- `README.md` contains `Installation`.
+- `README.md` does not contain `TODO`.
+
+### 3. Run an audit
 
 Run Shapit without adding it to your project dependencies:
 
@@ -60,7 +89,13 @@ Run Shapit without adding it to your project dependencies:
 npx @bloup/shapit audit
 ```
 
-Or install it locally:
+Shapit evaluates your rules and reports any violations.
+
+### Installation
+
+You can run Shapit without adding it to your project dependencies using `npx`.
+
+Alternatively, install it locally:
 
 ```bash
 npm install -D @bloup/shapit
@@ -74,18 +109,20 @@ npm install -g @bloup/shapit
 shapit audit
 ```
 
-## Features
+## Available rules
 
-- **Declarative configuration** - Define project standards in YAML.
-- **Configuration initialization** - Generate a starter configuration with `shapit init`.
-- **Structure validation** - Check required and forbidden files, directories, and path alternatives.
-- **Dynamic rules** - Generate rule instances from external data sources.
-- **CLI & API** - Run audits from the terminal or programmatically.
-- **CI-ready** - Predictable exit codes for automated checks.
+Shapit currently provides the following rule types:
 
-### Dynamic rules
+| Rule                                            | Description                                                             |
+| ----------------------------------------------- | ----------------------------------------------------------------------- |
+| [`structure`](./docs/guides/rules/structure.md) | Check required and forbidden files, directories, and path alternatives. |
+| [`content`](./docs/guides/rules/content.md)     | Check required and forbidden text within files.                         |
 
-Use external data sources to generate multiple instances of a rule.
+See the [Available rules documentation](./docs/guides/rules.md) for an overview of supported rule types and their capabilities.
+
+## Dynamic rules
+
+Shapit supports external data sources to generate multiple instances of a rule dynamically.
 
 For example, the following rule checks files declared in `package.json`:
 
@@ -104,8 +141,12 @@ For example, the following rule checks files declared in `package.json`:
 
 Each selected value generates an independent instance of the rule.
 
+This allows you to define reusable rules without manually listing every item to audit.
+
 > [!NOTE]
 > The `structure` rule supports exact paths and brace alternatives, but not glob patterns.
+
+For more information, see the [Configuration documentation](./docs/guides/configuration.md).
 
 ## CLI
 
@@ -113,7 +154,7 @@ Each selected value generates an independent instance of the rule.
 shapit <command> [options]
 ```
 
-With Shapit installed locally:
+### Commands
 
 ```bash
 # Generate a starter configuration
@@ -146,9 +187,14 @@ Without an installation, use `npx @bloup/shapit` instead.
 | `1`       | Audit completed with violations  |
 | `2`       | Configuration or execution error |
 
-For detailed usage, see the [CLI documentation](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md).
-
 ## Documentation
 
-- [Usage & CLI](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/usage.md)
-- [Configuration](https://github.com/AssilemSDN/shapit/blob/main/docs/guides/configuration.md)
+- [Usage & CLI](./docs/guides/usage.md) — Learn how to use Shapit.
+- [Configuration](./docs/guides/configuration.md) — Configure audits, rules, and data sources.
+- [Available rules](./docs/guides/rules.md) — Explore supported rule types.
+- [Structure rule](./docs/guides/rules/structure.md) — Documentation for the `structure` rule.
+- [Content rule](./docs/guides/rules/content.md) — Documentation for the `content` rule.
+
+## License
+
+Shapit is released under the [MIT License](./LICENSE).

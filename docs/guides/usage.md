@@ -3,7 +3,7 @@
 Learn how to initialize shapit configuration, run audits, and integrate Shapit into CI pipelines.
 
 - [Configuration](./configuration.md) — Configuration format and dynamic rules
-- [Rules](./rules/structure.md) — Available rule types
+- [Rules](./rules.md) — Available rule types
 - [Sources](./sources/json.md) — Data sources for dynamic rules
 - [Programmatic API](./api.md)
 
@@ -140,7 +140,7 @@ For `init`, the configuration filename defaults to `shapit.yml` and must not con
 
 For `audit`, the configuration path defaults to `shapit.yml` and is resolved relative to the project root.
 
-### Global op tions
+### Global options
 
 | Option          | Description                    |
 | --------------- | ------------------------------ |
