@@ -1,0 +1,25 @@
+# Example of a simple content rule set
+
+version: 1
+
+rules:
+  - id: readme-title
+    type: content
+    description: README must contain the project title
+    parameters:
+      path: README.md
+      contains: '# My Project'
+
+  - id: no-todo
+    type: content
+    description: README must not contain TODO markers
+    parameters:
+      path: README.md
+      not_contains: 'TODO'
+
+  - id: license-reference
+    type: content
+    description: README must mention the license
+    parameters:
+      path: README.md
+      contains: 'MIT'

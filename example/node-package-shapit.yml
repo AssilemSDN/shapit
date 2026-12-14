@@ -1,0 +1,64 @@
+# Example of a Node.js package audit using structure rules, content rules and JSON sources.
+
+version: 1
+
+rules:
+  # Project structure
+  - id: package
+    type: structure
+    description: package.json must exist
+    parameters:
+      path: package.json
+      kind: file
+
+  - id: readme
+    type: structure
+    description: README must exist
+    parameters:
+      path: README.md
+      kind: file
+
+  - id: source
+    type: structure
+    description: Source directory must exist
+    parameters:
+      path: src
+      kind: directory
+
+  # Package metadata
+  - id: package-name
+    type: content
+    description: README must mention the package name
+    source:
+      type: json
+      file: package.json
+      select: '$.name'
+      as: name
+    parameters:
+      path: README.md
+      contains: '{{ name }}'
+
+  - id: package-license
+    type: content
+    description: LICENSE must mention the declared license
+    source:
+      type: json
+      file: package.json
+      select: '$.license'
+      as: license
+    parameters:
+      path: LICENSE
+      contains: '{{ license }}'
+
+  # Published files
+  - id: published-files
+    type: structure
+    description: All published files must exist
+    source:
+      type: json
+      file: package.json
+      select: '$.files[*]'
+      as: file
+    parameters:
+      path: '{{ file }}'
+      must: exist
