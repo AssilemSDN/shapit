@@ -3,13 +3,15 @@
 Learn how to initialize shapit configuration, run audits, and integrate Shapit into CI pipelines.
 
 - [Configuration](./configuration.md) — Configuration format and dynamic rules
-- [Rules](./rules/structure.md) — Available rule types
+- [Rules](./rules.md) — Available rule types
 - [Sources](./sources/json.md) — Data sources for dynamic rules
 - [Programmatic API](./api.md)
 
 > The examples use `npx shapit`, which requires a local install (`npm install -D @bloup/shapit`) or a global install (`npm install -g @bloup/shapit`). Without an install, use `npx @bloup/shapit` instead.
 
 ## Initialize a shapit starter configuration
+
+![Shapit init demo](https://raw.githubusercontent.com/AssilemSDN/shapit/refs/heads/main/docs/images/demo-init.gif)
 
 ```bash
 shapit init [project-dir] [options]
@@ -56,6 +58,8 @@ i Initialization cancelled.
 | `2`  | Initialization error               |
 
 ## Run an audit
+
+![Shapit audit demo](https://raw.githubusercontent.com/AssilemSDN/shapit/refs/heads/main/docs/images/demo-audit.gif)
 
 ```bash
 shapit audit [project-dir] [options]
@@ -140,7 +144,7 @@ For `init`, the configuration filename defaults to `shapit.yml` and must not con
 
 For `audit`, the configuration path defaults to `shapit.yml` and is resolved relative to the project root.
 
-### Global op tions
+### Global options
 
 | Option          | Description                    |
 | --------------- | ------------------------------ |

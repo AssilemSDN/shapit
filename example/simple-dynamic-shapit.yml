@@ -1,0 +1,28 @@
+# Example Shapit configuration file demonstrating dynamic rules using JSONPath selectors.
+
+version: 1
+
+rules:
+  - id: published-files
+    type: structure
+    description: All files declared for publishing must exist
+    source:
+      type: json
+      file: package.json
+      select: '$.files[*]'
+      as: file
+    parameters:
+      path: '{{ file }}'
+      must: exist
+
+  - id: license-reference
+    type: content
+    description: LICENSE must mention the declared package license
+    source:
+      type: json
+      file: package.json
+      select: '$.license'
+      as: license
+    parameters:
+      path: LICENSE
+      contains: '{{ license }}'

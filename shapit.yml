@@ -1,42 +1,80 @@
 version: 1
 
 rules:
+  # 1. Project layout
+
+  # 1.1. Project structure
   - id: package
     type: structure
+    description: package.json must exist
     parameters:
       path: package.json
       kind: file
 
   - id: license
     type: structure
+    description: LICENSE must exist
     parameters:
       path: LICENSE
       kind: file
 
-  - id: documentation
-    type: structure
-    parameters:
-      path: docs/guides/usage.md
-      kind: file
-
   - id: source
     type: structure
+    description: Source directory must exist
     parameters:
       path: src
       kind: directory
 
   - id: tests
     type: structure
+    description: Tests directory must exist
     parameters:
       path: tests
       kind: directory
 
-  - id: forbidden-lockfiles
+  # Every rule keeps the same four-file layout
+  - id: rule-layout
+    description: Every rule must have index, audit, schema and types files
     type: structure
-    description: Only Yarn lockfiles are allowed
     parameters:
-      path: '{package-lock.json,npm-shrinkwrap.json,pnpm-lock.yaml,pnpm-lock.yml,bun.lock,bun.lockb}'
-      must: not_exist
+      path: src/rules/{structure,content}/{index,audit,schema,types}.ts
+      kind: file
+
+  # Incoming : directory source type
+  # - id: rule-registered
+  #   type: content
+  #   source:
+  #     type: directory
+  #     path: src/rules
+  #     as: rule
+  #   parameters:
+  #     path: src/rules/registry.ts
+  #     contains: "'./{{ rule }}/index.js'"
+
+  # 1.2. Documentation
+
+  - id: docs
+    type: structure
+    description: Documentation directory must exist
+    parameters:
+      path: docs
+      kind: directory
+
+  - id: documentation
+    type: structure
+    description: Usage guide must exist
+    parameters:
+      path: docs/guides/usage.md
+      kind: file
+
+  - id: rule-guides
+    type: structure
+    description: Every rule must have a guide in docs/guides/rules
+    parameters:
+      path: docs/guides/rules/{structure,content}.md
+      kind: file
+
+  # 2. Package manager
 
   - id: yarn-lockfile
     type: structure
@@ -46,8 +84,40 @@ rules:
       kind: file
       must: exist
 
+  # Yarn only
+  - id: forbidden-lockfiles
+    type: structure
+    description: Only Yarn lockfiles are allowed
+    parameters:
+      path: '{package-lock.json,npm-shrinkwrap.json,pnpm-lock.yaml,pnpm-lock.yml,bun.lock,bun.lockb}'
+      must: not_exist
+
+  # 3. Dependencies : exact versions
+
+  - id: exact-dependency-versions
+    type: content
+    description: Dependencies must be pinned (no ^ or ~)
+    parameters:
+      path: package.json
+      not_contains: '": "^'
+
+  - id: exact-dependency-versions-tilde
+    type: content
+    parameters:
+      path: package.json
+      not_contains: '": "~'
+
+  - id: package-manager
+    type: content
+    parameters:
+      path: package.json
+      contains: '"packageManager": "yarn@'
+
+  # 4. Package publishing : checks what package.json declares and consistency
+
   - id: package-files
     type: structure
+    description: All files declared in package.json "files" must exist
     source:
       type: json
       file: package.json
@@ -59,6 +129,7 @@ rules:
 
   - id: package-entrypoint
     type: structure
+    description: Main entry point file must exist
     source:
       type: json
       file: package.json
@@ -71,6 +142,7 @@ rules:
 
   - id: package-types
     type: structure
+    description: Type declaration files must exist
     source:
       type: json
       file: package.json
@@ -79,3 +151,48 @@ rules:
     parameters:
       path: '{{ declarations }}'
       kind: file
+
+  - id: readme-package-name
+    type: content
+    description: README must mention the published package name
+    source:
+      type: json
+      file: package.json
+      select: '$.name'
+      as: name
+    parameters:
+      path: README.md
+      contains: '{{ name }}'
+
+  - id: license-matches-package
+    type: content
+    description: LICENSE must match the license declared in package.json
+    source:
+      type: json
+      file: package.json
+      select: '$.license'
+      as: license
+    parameters:
+      path: LICENSE
+      contains: '{{ license }}'
+
+  - id: release-manifest-version
+    type: content
+    description: release-please manifest must match package.json version
+    source:
+      type: json
+      file: package.json
+      select: '$.version'
+      as: version
+    parameters:
+      path: .github/.release-please-manifest.json
+      contains: '".": "{{ version }}"'
+
+  # 5. TypeScript
+
+  - id: typescript-strict
+    type: content
+    description: TypeScript must be in strict mode
+    parameters:
+      path: tsconfig.json
+      contains: '"strict": true'

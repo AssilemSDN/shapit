@@ -23,13 +23,13 @@ rules:
 
 ### Rule properties
 
-| Property      | Required | Description                                       |
-| ------------- | -------- | ------------------------------------------------- |
-| `id`          | Yes      | Unique, non-empty identifier. Cannot contain `#`. |
-| `type`        | Yes      | Rule type. See [rules](./rules/structure.md).     |
-| `description` | No       | Human-readable description.                       |
-| `source`      | No       | Source for dynamic rules.                         |
-| `parameters`  | Depends  | Rule-specific parameters.                         |
+| Property      | Required | Description                                                                        |
+| ------------- | -------- | ---------------------------------------------------------------------------------- |
+| `id`          | Yes      | Unique, non-empty identifier. Cannot contain `#`.                                  |
+| `type`        | Yes      | Rule type. See [Available rules](./rules.md) for the list of supported rule types. |
+| `description` | No       | Human-readable description.                                                        |
+| `source`      | No       | Source for dynamic rules.                                                          |
+| `parameters`  | Depends  | Rule-specific parameters.                                                          |
 
 Unknown properties are rejected.
 

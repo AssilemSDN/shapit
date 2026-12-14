@@ -8,10 +8,12 @@ import type {
   StructureInput,
   StructureObservedInput,
 } from '../rules/structure/types.js'
+
 import type { Enricher } from './types.js'
 import { AppError } from '../errors/app-error.js'
 import { ErrorCodes } from '../errors/error-codes.js'
 import { isInside, resolvePathInside } from '../utils/resolve-project-path.js'
+import { isNodeError, isMissingPathError, isPermissionError } from '../errors/node-error.js'
 
 /**
  * Determines the type of a file system entry based on its stats.
@@ -30,13 +32,6 @@ const getPathType = (stats: Stats): PathObservation['actualType'] => {
   }
   return 'other'
 }
-
-const isNodeError = (error: unknown): error is NodeJS.ErrnoException => {
-  return error instanceof Error && 'code' in error
-}
-
-const isMissingPathError = (error: unknown): boolean =>
-  isNodeError(error) && (error.code === 'ENOENT' || error.code === 'ENOTDIR')
 
 /**
  * Inspects a resolved file system path.
@@ -93,7 +88,7 @@ const observePath = async (
         cause: error,
       })
     }
-    if (isNodeError(error) && (error.code === 'EACCES' || error.code === 'EPERM')) {
+    if (isPermissionError(error)) {
       throw new AppError(`Permission denied: "${relativePath}"`, {
         code: ErrorCodes.PERMISSION_DENIED,
         details: { path: absolutePath },
