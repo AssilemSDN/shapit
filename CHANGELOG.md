@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/AssilemSDN/shapit/compare/v0.3.0...v0.4.0) (2026-12-14)
+
+
+### Features
+
+* add content rule ([#47](https://github.com/AssilemSDN/shapit/issues/47)) ([d8d09d8](https://github.com/AssilemSDN/shapit/commit/d8d09d85bc0e551f4c88649edac8aaa8bc3c3bbc))
+
 ## [0.3.0](https://github.com/AssilemSDN/shapit/compare/v0.2.1...v0.3.0) (2026-11-27)
 
 
