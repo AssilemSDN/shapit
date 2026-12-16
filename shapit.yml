@@ -41,15 +41,15 @@ rules:
       kind: file
 
   # Incoming : directory source type
-  # - id: rule-registered
-  #   type: content
-  #   source:
-  #     type: directory
-  #     path: src/rules
-  #     as: rule
-  #   parameters:
-  #     path: src/rules/registry.ts
-  #     contains: "'./{{ rule }}/index.js'"
+  - id: rule-registered
+    type: content
+    source:
+      type: directory
+      path: src/rules
+      as: rule
+    parameters:
+      path: src/rules/registry.ts
+      contains: "'./{{ rule }}/index.js'"
 
   # 1.2. Documentation
 
