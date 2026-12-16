@@ -51,8 +51,8 @@
     "test:coverage": "yarn build && vitest run --coverage.enabled --coverage.reportsDirectory=coverage"
   },
   "dependencies": {
-    "@inquirer/prompts": "8.8.2",
-    "brace-expansion": "5.1.2",
+    "@inquirer/prompts": "10.0.0",
+    "brace-expansion": "5.1.4",
     "chalk": "6.0.1",
     "commander": "15.1.0",
     "jsonpathly": "4.0.0",
@@ -61,13 +61,13 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
-    "tsx": "4.23.15",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "tsx": "4.23.16",
     "typescript": "7.0.2",
-    "vite": "8.4.1",
+    "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "engines": {
