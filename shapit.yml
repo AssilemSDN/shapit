@@ -40,12 +40,13 @@ rules:
       path: src/rules/{structure,content}/{index,audit,schema,types}.ts
       kind: file
 
-  # Incoming : directory source type
   - id: rule-registered
     type: content
+    description: Every rule must be registered
     source:
       type: directory
       path: src/rules
+      kind: directory
       as: rule
     parameters:
       path: src/rules/registry.ts

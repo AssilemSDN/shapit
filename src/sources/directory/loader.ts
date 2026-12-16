@@ -6,6 +6,11 @@ import { AppError } from '../../errors/app-error.js'
 import { ErrorCodes } from '../../errors/error-codes.js'
 import { hasErrorCode } from '../../errors/node-error.js'
 
+interface Entry {
+  name: string
+  kind: 'file' | 'directory'
+}
+
 /**
  * Loads and extracts values from a directory, returning the names of files and subdirectories.
  * No recursive traversal is performed. Symbolic links are ignored.
@@ -18,10 +23,14 @@ export const directorySourceLoader: SourceLoader<DirectorySource> = {
     try {
       const directoryPath = await resolveRealPathInside(baseDir, config.path)
       const entries = await readdir(directoryPath, { withFileTypes: true })
+      // The filter by kind is applied in select() so the cached data can be shared
       return entries
-        .filter((entry) => !entry.isSymbolicLink())
-        .map((entry) => entry.name)
-        .sort()
+        .flatMap((entry): Entry[] => {
+          if (entry.isFile()) return [{ name: entry.name, kind: 'file' }]
+          if (entry.isDirectory()) return [{ name: entry.name, kind: 'directory' }]
+          return []
+        })
+        .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
     } catch (error) {
       if (error instanceof AppError && error.code === ErrorCodes.PATH_OUTSIDE_BASE_DIRECTORY) {
         throw error
@@ -48,5 +57,8 @@ export const directorySourceLoader: SourceLoader<DirectorySource> = {
     }
   },
 
-  select: (data) => data as string[],
+  select: (data, config) =>
+    (data as Entry[])
+      .filter((entry) => config.kind === undefined || entry.kind === config.kind)
+      .map((entry) => entry.name),
 }
