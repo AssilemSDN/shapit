@@ -34,22 +34,28 @@ rules:
 
   # Every rule keeps the same four-file layout
   - id: rule-layout
-    description: Every rule must have index, audit, schema and types files
     type: structure
+    description: Every rule must have index, audit, schema and types files
+    source:
+      type: directory
+      path: src/rules
+      kind: directory
+      as: rule
     parameters:
-      path: src/rules/{structure,content}/{index,audit,schema,types}.ts
+      path: 'src/rules/{{ rule }}/{index,audit,schema,types}.ts'
       kind: file
 
-  # Incoming : directory source type
-  # - id: rule-registered
-  #   type: content
-  #   source:
-  #     type: directory
-  #     path: src/rules
-  #     as: rule
-  #   parameters:
-  #     path: src/rules/registry.ts
-  #     contains: "'./{{ rule }}/index.js'"
+  - id: rule-registered
+    type: content
+    description: Every rule must be registered
+    source:
+      type: directory
+      path: src/rules
+      kind: directory
+      as: rule
+    parameters:
+      path: src/rules/registry.ts
+      contains: "'./{{ rule }}/index.js'"
 
   # 1.2. Documentation
 
@@ -70,8 +76,13 @@ rules:
   - id: rule-guides
     type: structure
     description: Every rule must have a guide in docs/guides/rules
+    source:
+      type: directory
+      path: src/rules
+      kind: directory
+      as: rule
     parameters:
-      path: docs/guides/rules/{structure,content}.md
+      path: 'docs/guides/rules/{{ rule }}.md'
       kind: file
 
   # 2. Package manager
