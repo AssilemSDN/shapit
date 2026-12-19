@@ -28,14 +28,14 @@ rules:
 | `id`          | Yes      | Unique, non-empty identifier. Cannot contain `#`.                                  |
 | `type`        | Yes      | Rule type. See [Available rules](./rules.md) for the list of supported rule types. |
 | `description` | No       | Human-readable description.                                                        |
-| `source`      | No       | Source for dynamic rules.                                                          |
+| `source`      | No       | [Source](./sources.md) for dynamic rules (`json` or `directory`).                  |
 | `parameters`  | Depends  | Rule-specific parameters.                                                          |
 
 Unknown properties are rejected.
 
 ## Dynamic rules
 
-A rule with a `source` generates one instance per selected value.
+A rule with a [`source`](./sources.md) generates one instance per selected value.
 
 ```yaml
 - id: package-files
@@ -52,6 +52,23 @@ A rule with a `source` generates one instance per selected value.
 
 Each selected value replaces `{{ publishedPath }}` in the rule parameters.
 
+Values can also come from the entries of a directory:
+
+```yaml
+- id: rule-guides
+  type: structure
+  source:
+    type: directory
+    path: src/rules
+    kind: directory
+    as: rule
+  parameters:
+    path: 'docs/guides/rules/{{ rule }}.md'
+    kind: file
+```
+
+Here, one instance is created per subdirectory of `src/rules`, and `{{ rule }}` is replaced by its name.
+
 ### Placeholders
 
 Placeholders use `{{ name }}` syntax and must be quoted in YAML.
@@ -60,7 +77,7 @@ Placeholders use `{{ name }}` syntax and must be quoted in YAML.
 - Standalone placeholders preserve the value type; embedded placeholders produce strings.
 - Unknown variables and malformed expressions cause errors.
 
-A selected value can be a scalar, an object or an array, but each placeholder must resolve to a string, number or boolean (use dot notation to reach an object property, e.g. `{{ source.name }}`).
+A selected value can be a scalar, an object or an array, but each placeholder must resolve to a string, number or boolean (use dot notation to reach an object property, e.g. `{{ source.name }}`). Values from a `directory` source are always strings (entry names).
 
 They are only interpolated in rules that define a `source`. Without one, `{{ name }}` is kept as literal text.
 
@@ -70,4 +87,4 @@ Each instance receives an identifier such as `package-files#0`, `package-files#1
 
 An empty selection fails the rule without interrupting the audit.
 
-See [JSON sources](./sources/json.md) and [dynamic rule output](./usage.md#audit-output) for details.
+See [Sources](./sources.md) ([JSON](./sources/json.md), [directory](./sources/directory.md)) and [dynamic rule output](./usage.md#audit-output) for details.
