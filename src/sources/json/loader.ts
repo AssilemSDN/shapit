@@ -5,6 +5,7 @@ import type { SourceLoader } from '../types.js'
 import type { JsonSource } from './schema.js'
 import { AppError } from '../../errors/app-error.js'
 import { ErrorCodes } from '../../errors/error-codes.js'
+import { hasErrorCode } from '../../errors/node-error.js'
 
 /**
  * Loads and extracts values from a JSON file using JSONPath.
@@ -21,7 +22,7 @@ export const jsonSourceLoader: SourceLoader<JsonSource> = {
       if (error instanceof AppError && error.code === ErrorCodes.PATH_OUTSIDE_BASE_DIRECTORY) {
         throw error
       }
-      if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+      if (hasErrorCode(error, 'ENOENT')) {
         throw new AppError(`Source file not found: "${config.file}"`, {
           code: ErrorCodes.SOURCE_RESOLUTION_ERROR,
           details: {
