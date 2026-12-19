@@ -35,4 +35,4 @@ Checks whether files contain required or forbidden text.
 
 Rules can be combined with external data sources to generate multiple rule instances dynamically.
 
-See [Configuration](./configuration.md) and [Sources](./sources/json.md) for more information.
+See [Configuration](./configuration.md) and [Sources](./sources.md) for more information.
