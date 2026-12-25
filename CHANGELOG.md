@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/AssilemSDN/shapit/compare/v0.4.0...v0.5.0) (2026-12-25)
+
+
+### Features
+
+* **source:** add directory source ([#52](https://github.com/AssilemSDN/shapit/issues/52)) ([a4224c5](https://github.com/AssilemSDN/shapit/commit/a4224c554ad6323407b02c03c069bc90cd6ebc5d))
+
 ## [0.4.0](https://github.com/AssilemSDN/shapit/compare/v0.3.0...v0.4.0) (2026-12-14)
 
 
