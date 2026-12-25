@@ -1,5 +1,9 @@
 version: 1
 
+# Local plugins can now be used to extend Shapit with custom rules !
+plugins:
+  - ./shapit-plugins/git-rules.plugin.js
+
 rules:
   # 1. Project layout
 
@@ -207,3 +211,16 @@ rules:
     parameters:
       path: tsconfig.json
       contains: '"strict": true'
+
+  # 6. Git Repository
+
+  - id: git-release-tag
+    type: git/has-tag
+    description: Git must contain a tag matching package.json version
+    source:
+      type: json
+      file: package.json
+      select: '$.version'
+      as: version
+    parameters:
+      pattern: '^v{{ version }}$'

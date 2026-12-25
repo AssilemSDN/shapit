@@ -8,3 +8,5 @@ export type { ErrorCode } from './errors/error-codes.js'
 export type { ShapitConfig, RuleDefinition } from './config/types.js'
 export type { ProjectContext, RuleResult, AuditResult } from './core/types.js'
 export type { LoadedConfig } from './config/types.js'
+
+export type { PluginRule, PluginRuleContext, ShapitPlugin } from './plugins/types.js'

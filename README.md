@@ -37,6 +37,7 @@ Define your project conventions in YAML, run an audit, and get clear feedback on
 - **Structure validation** : Check required and forbidden files, directories, and path alternatives.
 - **Content validation** : Check whether files contain required or forbidden text.
 - **Dynamic rules** : Generate multiple rule instances from external data sources.
+- **Plugin system** : Extend Shapit with local JavaScript plugins and custom rules.
 - **Configuration initialization** : Generate a starter configuration with `shapit init`.
 - **CLI & API** : Run audits from the terminal or programmatically.
 - **CI-ready** : Use predictable exit codes to integrate audits into automated workflows.
@@ -148,6 +149,82 @@ This allows you to define reusable rules without manually listing every item to 
 
 For more information, see the [Configuration documentation](./docs/guides/configuration.md).
 
+## Plugins
+
+Shapit can be extended with local JavaScript plugins. Plugins allow you to define custom rules alongside the built-in `structure` and `content` rules.
+
+### 1. Create a plugin
+
+Create `plugins/package-json.js`:
+
+```javascript
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+
+export default {
+  name: 'package-json',
+  // Local custom rules
+  rules: {
+    // Rule 1
+    'has-script': {
+      // Validate the rule parameters
+      validate({ script }) {
+        if (typeof script !== 'string' || !script.trim()) {
+          return '"script" must be a non-empty string'
+        }
+      },
+      // Audit the rule
+      async audit({ script }, { cwd }) {
+        let pkg
+        try {
+          const content = await readFile(join(cwd, 'package.json'), 'utf8')
+          pkg = JSON.parse(content)
+        } catch {
+          return {
+            valid: false,
+            message: 'Unable to read package.json',
+          }
+        }
+        const exists = typeof pkg.scripts?.[script] === 'string'
+        return {
+          valid: exists,
+          message: exists ? `Script "${script}" exists` : `Missing npm script "${script}"`,
+        }
+      },
+    },
+  },
+}
+```
+
+### 2.Register the plugin
+
+Add the plugin to your `shapit.yml`:
+
+```yaml
+plugins:
+  - ./plugins/package-json.js
+
+rules:
+  - id: custom-rule
+    type: package-json/has-script
+    description: Ensure the build script exists
+    parameters:
+      script: build
+```
+
+Each plugin can define multiple custom rules, and multiple plugins can be registered.
+
+```yaml
+plugins:
+  - ./plugins/package-json.js
+  - ./plugins/another-plugin.js
+```
+
+> [!WARNING]
+> Loading a plugin imports and executes its JavaScript code. Only register plugins from trusted sources.
+
+See the [Plugins documentation](./docs/guides/plugins.md) for more examples and details.
+
 ## CLI
 
 ```text
@@ -189,11 +266,22 @@ Without an installation, use `npx @bloup/shapit` instead.
 
 ## Documentation
 
-- [Usage & CLI](./docs/guides/usage.md) — Learn how to use Shapit.
-- [Configuration](./docs/guides/configuration.md) — Configure audits, rules, and data sources.
-- [Available rules](./docs/guides/rules.md) — Explore supported rule types.
-- [Structure rule](./docs/guides/rules/structure.md) — Documentation for the `structure` rule.
-- [Content rule](./docs/guides/rules/content.md) — Documentation for the `content` rule.
+Explore the Shapit documentation for more details.
+
+### Getting started
+
+- [Usage & CLI](./docs/guides/usage.md) : Learn how to use Shapit.
+- [Configuration](./docs/guides/configuration.md) : Configure audits, rules, and data sources.
+
+### Rules
+
+- [Available rules](./docs/guides/rules.md) : Explore supported rule types.
+- [Structure rule](./docs/guides/rules/structure.md) : Documentation for the `structure` built-in rule.
+- [Content rule](./docs/guides/rules/content.md) : Documentation for the `content` built-in rule.
+
+### Extending Shapit
+
+- [Plugins](./docs/guides/plugins.md) : Extend Shapit with custom rules.
 
 ## License
 
