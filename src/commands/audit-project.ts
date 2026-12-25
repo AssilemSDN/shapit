@@ -5,6 +5,8 @@ import { audit } from '../core/audit.js'
 import { ExitCodes } from '../utils/exit-codes.js'
 import { logger } from '../utils/logger.js'
 import { safeRun } from '../utils/safe-run.js'
+import { createRuleRegistry } from '../rules/registry.js'
+import { loadPluginRules } from '../plugins/load-plugin.js'
 
 export interface AuditProjectOptions {
   projectDir: string
@@ -25,7 +27,13 @@ export const auditProject = safeRun(async ({ projectDir, configFile }: AuditProj
   logger.debug('Configuration file:', configPath)
 
   const { config, warnings } = await loadConfig(configPath)
-  const results = await audit(config, { cwd })
+
+  const pluginRules = await loadPluginRules(config.plugins, cwd)
+
+  // Create a rule registry from the loaded plugin rules and the built-in rules
+  const registry = createRuleRegistry(pluginRules)
+
+  const results = await audit(config, { cwd }, registry)
   const failed = results.filter((result) => !result.valid)
   const success = failed.length === 0
 
