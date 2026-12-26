@@ -32,13 +32,15 @@ export function registerCommands(program: Command): void {
     .description('Audit a project using its Shapit configuration')
     .argument('[project-dir]', 'Project directory to audit', '.')
     .option('-c, --config <file>', 'Path to the Shapit configuration file', 'shapit.yml')
-    .action(async (projectDir: string, options: { config: string }) => {
+    .option('--allow-plugins', 'Execute the local plugins listed in the configuration', false)
+    .action(async (projectDir: string, options: { config: string; allowPlugins: boolean }) => {
       await runCommand({
         commandName: 'project audit',
         commandFn: auditProject,
         options: {
           projectDir,
           configFile: options.config,
+          allowPlugins: options.allowPlugins,
         },
         renderData: renderAuditResult,
       })

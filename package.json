@@ -35,7 +35,7 @@
     "build": "tsc -p tsconfig.build.json",
     "prepack": "yarn build",
     "typecheck": "tsc --noEmit",
-    "audit:self": "node bin/shapit.js audit",
+    "audit:self": "node bin/shapit.js audit --allow-plugins",
     "lint": "oxlint .",
     "lint:fix": "oxlint . --fix",
     "format": "oxfmt",
