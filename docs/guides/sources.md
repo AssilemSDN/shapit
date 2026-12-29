@@ -37,7 +37,7 @@ Each source type adds its own properties. Unknown properties are rejected.
 - Each selected value creates one rule instance (`ruleId#0`, `ruleId#1`, ...), in the order returned by the source.
 - Values are injected with [placeholders](./configuration.md#placeholders) such as `{{ rule }}`.
 - If a source selects no value, the rule fails without interrupting the audit.
-- If a source cannot be read (missing file, invalid JSON, missing directory, path outside the project), the audit stops with a source resolution error.
+- If a source cannot be read (missing file, invalid JSON, missing directory, path outside the project), the audit stops with a `PATH_OUTSIDE_BASE_DIRECTORY` error.
 - A source read once is cached and shared by all rules using the same file or directory.
 
 ## Choosing a source

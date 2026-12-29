@@ -9,6 +9,11 @@ Plugins allow developers to define their own rule types without modifying the Sh
 A plugin is a JavaScript module that exports a definition containing a unique name and one or more rules.
 
 ```javascript
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
+
+const exec = promisify(execFile)
+
 export default {
   name: 'git',
   rules: {
@@ -44,15 +49,19 @@ Each rule provides:
 
 Both functions can be asynchronous. The `audit` function receives the rule parameters and an execution context containing `cwd`, the project directory.
 
+The default export accepts only `name` and `rules`, and each rule only `validate` and `audit`.
+
 ## Rule naming
 
 Custom rule types follow the `<plugin-name>/<rule-name>` convention.
 
 For example, the `has-tag` rule from the `git` plugin is referenced as `git/has-tag`.
 
+Plugin and rule name may only contain lowercase letters, digits and `-`, and cannot start with `-`. Two plugins cannot share the same name.
+
 ## Configuration
 
-Declare plugins in the `plugins` section of `shapit.yml`. Paths are resolved relative to the project directory.
+Declare plugins in the `plugins` section of `shapit.yml`. Paths are resolved relative to the project directory, and a plugin located outside the project is rejected.
 
 ```yaml
 version: 1
@@ -80,10 +89,11 @@ npx @bloup/shapit audit --allow-plugins
 > [!WARNING]
 > Loading a plugin executes its JavaScript code. Only register plugins from sources you trust.
 
+> [!NOTE]
+> The built-in rules reject paths outside the project. The protection does not apply to plugin code: a plugin that reads paths from its parameters must check them itself.
+
 ## Limitations
 
 Plugins currently support `.js`, `.mjs` and `.cjs` files and must use a default export.
 
 The plugin API may change before v1.0.0.
-
-See the [Sources guide](./sources.md) to learn how to use plugins with dynamic rules.
