@@ -8,6 +8,7 @@ rules:
   # 1. Project layout
 
   # 1.1. Project structure
+
   - id: package
     type: structure
     description: package.json must exist
