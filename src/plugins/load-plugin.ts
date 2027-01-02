@@ -21,15 +21,17 @@ const functionSchema = <T>() =>
 const pluginSchema = z
   .object({
     name: nameSchema,
-    rules: z.record(
-      nameSchema,
-      z
-        .object({
-          validate: functionSchema<NonNullable<PluginRule['validate']>>().optional(),
-          audit: functionSchema<PluginRule['audit']>(),
-        })
-        .strict(),
-    ),
+    rules: z
+      .record(
+        nameSchema,
+        z
+          .object({
+            validate: functionSchema<NonNullable<PluginRule['validate']>>().optional(),
+            audit: functionSchema<PluginRule['audit']>(),
+          })
+          .strict(),
+      )
+      .refine((rules) => Object.keys(rules).length > 0, 'Plugin must define at least one rule'),
   })
   .strict()
 
