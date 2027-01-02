@@ -26,6 +26,8 @@ export const shapitConfigSchema = z
   .object({
     // All known version
     version: z.literal(1).default(DEFAULT_CONFIG_VERSION),
+    // List of plugins to load
+    plugins: z.array(z.string().min(1)).default([]),
     // The 'rules' property is an array of rule definitions
     rules: z.array(
       // Each rule definition is an object

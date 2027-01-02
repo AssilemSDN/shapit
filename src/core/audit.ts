@@ -1,7 +1,7 @@
 import type { RuleDefinition, ShapitConfig } from '../config/types.js'
 import { AppError } from '../errors/app-error.js'
 import { ErrorCodes } from '../errors/error-codes.js'
-import { ruleRegistry } from '../rules/registry.js'
+import { createRuleRegistry, type RuleRegistry } from '../rules/registry.js'
 import { resolveSource, type SourceCache } from '../sources/resolve-source.js'
 import { interpolate } from './interpolate.js'
 import type { AuditResult, ProjectContext } from './types.js'
@@ -77,6 +77,7 @@ const buildInstances = async (
 export const audit = async (
   config: ShapitConfig,
   context: ProjectContext,
+  registry: RuleRegistry = createRuleRegistry(),
 ): Promise<AuditResult[]> => {
   // Initialize an array to hold the results of the audit
   const results: AuditResult[] = []
@@ -84,9 +85,7 @@ export const audit = async (
 
   // Iterate over each rule definition in the configuration
   for (const definition of config.rules) {
-    const executor = Object.hasOwn(ruleRegistry, definition.type)
-      ? ruleRegistry[definition.type]
-      : undefined
+    const executor = registry.get(definition.type)
 
     if (!executor) {
       throw new AppError(`Unknown rule type "${definition.type}"`, {

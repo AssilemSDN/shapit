@@ -1,5 +1,8 @@
+import { pluginConfig, validPlugin, failingPlugin, invalidPlugin } from '../fixtures/config.js'
+
 interface AuditScenario {
   name: string
+  allowPlugins?: boolean
   files?: string[]
   contents?: Record<string, string>
   config: string
@@ -14,7 +17,7 @@ interface AuditScenario {
   }
 }
 
-export const auditScenarios = [
+export const auditScenarios: AuditScenario[] = [
   {
     name: 'rejects a rule type inherited from Object.prototype',
     config: `
@@ -327,4 +330,66 @@ export const auditScenarios = [
       failed: 1,
     },
   },
-] satisfies AuditScenario[]
+]
+
+export const pluginScenarios: AuditScenario[] = [
+  {
+    name: 'rejects plugins without explicit authorization (--allow-plugins)',
+    config: pluginConfig,
+    contents: {
+      'plugins/test-plugin.js': validPlugin,
+    },
+    allowPlugins: false,
+    expected: {
+      exitCode: 2,
+      errorCode: 'PLUGIN_NOT_ALLOWED',
+    },
+  },
+  {
+    name: 'passes when a plugin rule is compliant',
+    config: pluginConfig,
+    contents: {
+      'plugins/test-plugin.js': validPlugin,
+    },
+    allowPlugins: true,
+    expected: {
+      exitCode: 0,
+      passed: 1,
+      failed: 0,
+    },
+  },
+  {
+    name: 'fails when a plugin rule is not compliant',
+    config: pluginConfig,
+    contents: {
+      'plugins/test-plugin.js': failingPlugin,
+    },
+    allowPlugins: true,
+    expected: {
+      exitCode: 1,
+      passed: 0,
+      failed: 1,
+    },
+  },
+  {
+    name: 'rejects an invalid plugin',
+    config: pluginConfig,
+    contents: {
+      'plugins/test-plugin.js': invalidPlugin,
+    },
+    allowPlugins: true,
+    expected: {
+      exitCode: 2,
+      errorCode: 'PLUGIN_LOAD_ERROR',
+    },
+  },
+  {
+    name: 'rejects a missing plugin',
+    config: pluginConfig,
+    allowPlugins: true,
+    expected: {
+      exitCode: 2,
+      errorCode: 'PLUGIN_LOAD_ERROR',
+    },
+  },
+]

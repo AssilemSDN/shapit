@@ -1,6 +1,6 @@
-FROM node:24-bookworm-slim AS node
+FROM node:26-bookworm-slim AS node
 
-FROM ghcr.io/charmbracelet/vhs:v0.11.0
+FROM ghcr.io/charmbracelet/vhs:v0.12.1
 
 USER root
 
@@ -13,7 +13,8 @@ RUN apt-get update \
         make \
     && rm -rf /var/lib/apt/lists/*
 
-RUN npm install --global corepack@0.35.0 \
+# Enable Corepack
+RUN npm install --global corepack@0.37.0 \
     && corepack enable
 
 WORKDIR /app

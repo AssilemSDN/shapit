@@ -7,6 +7,9 @@ ROOT := ../..
 build:
 	docker build -f Dockerfile.vhs -t $(IMAGE) $(ROOT)
 
+build-no-cache:
+	docker build --no-cache -f Dockerfile.vhs -t $(IMAGE) $(ROOT)
+
 init:
 	docker run --rm \
 		-v "$(abspath $(ROOT)/docs/images):/app/docs/images" \
