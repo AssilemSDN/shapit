@@ -1,36 +1,40 @@
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { auditProject } from '../../src/commands/audit-project.js'
-import { auditScenarios } from './audit.scenarios.js'
+import { auditScenarios, pluginScenarios } from './audit.scenarios.js'
+
+const scenarios = [...auditScenarios, ...pluginScenarios]
 
 describe('auditProject integration', () => {
-  it.each(auditScenarios)('$name', async ({ files, contents, config, expected }) => {
+  it.each(scenarios)('$name', async ({ files, contents, config, allowPlugins, expected }) => {
     const cwd = await mkdtemp(join(tmpdir(), 'shapit-'))
-
     try {
-      // Prepare project
       for (const file of files ?? []) {
-        await writeFile(join(cwd, file), '')
+        const filePath = join(cwd, file)
+        await mkdir(dirname(filePath), { recursive: true })
+        await writeFile(filePath, '')
       }
-
       for (const [file, content] of Object.entries(contents ?? {})) {
-        await writeFile(join(cwd, file), content)
+        const filePath = join(cwd, file)
+        await mkdir(dirname(filePath), { recursive: true })
+        await writeFile(filePath, content)
       }
-
       await writeFile(join(cwd, 'shapit.yml'), config)
 
       // Execute
       const result = await auditProject({
         projectDir: cwd,
         configFile: 'shapit.yml',
+        allowPlugins: allowPlugins ?? false,
       })
 
       // Assert exit code
       expect(result.exitCode).toBe(expected.exitCode)
       expect(result.success).toBe(expected.exitCode === 0)
+
       if (expected.exitCode === 2) {
         // Application error
         expect(result.data).toBeUndefined()
